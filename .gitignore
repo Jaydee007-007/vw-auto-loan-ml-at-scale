@@ -1,0 +1,18 @@
+# data and Spark output
+*.parquet
+spark_tmp/
+metastore_db/
+derby.log
+spark-warehouse/
+
+# Slurm logs and job lists
+*.out
+run_all_jobs.txt
+
+# plots written by the scripts
+*.png
+
+# python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/

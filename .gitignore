@@ -11,6 +11,7 @@ run_all_jobs.txt
 
 # plots written by the scripts
 *.png
+!figures/*.png
 
 # python
 __pycache__/

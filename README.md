@@ -47,6 +47,26 @@ Numbers are from the report.
   is about 0.33, so the groups overlap. Both methods find a small group with a heavy payment
   burden, and it has the highest default rate.
 
+## Figures
+
+More figures, including the ROC curves, are in the report.
+
+Pearson correlation of the numeric columns and the interest rate, computed in Spark on all
+508,100 loans (`phase1_outliers.py`):
+
+![Pearson correlation heatmap](figures/heatmap_correlation.png)
+
+Covariance of the same columns in raw units. It is dominated by the columns with the biggest
+numbers, which is why the correlation matrix is the one to read:
+
+![Covariance heatmap](figures/heatmap_covariance.png)
+
+How sure the Gaussian mixture is about each of 465,910 loans (`phase4_assign.py`). Only about a
+third are placed with a probability of 0.9 or more, so the borrowers form a spread more than
+separate types:
+
+![Gaussian mixture soft assignments](figures/gmm_soft_assignments.png)
+
 ## Design choices worth knowing
 
 - The default label looks at the next 6 calendar months of the same loan, only from months
@@ -91,6 +111,7 @@ Compute nodes have no internet, so download the data on the login node.
 code/     the 23 PySpark scripts
 slurm/    one launcher per script, plus run_all.sh
 report/   final report (PDF)
+figures/  a few plots from the scripts
 ```
 
 The report was written with the ARC username and account name still in it, so paths there read
